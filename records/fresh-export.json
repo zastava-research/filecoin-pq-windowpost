@@ -1,0 +1,123 @@
+{
+  "scope": "One timed job from the start of fresh synthetic witness export to completion of a freshly blinded proof. The public verifier ran after the timer. Delivery, inclusion and live replica retrieval are outside this measurement.",
+  "platform": "AMD EPYC Genoa, Linux x86-64",
+  "cpu_quota": 8,
+  "rayon_workers": 8,
+  "memory_limit_bytes": 10737418240,
+  "swap_limit_at_export_start": "0",
+  "swap_limit_before_proving": "0",
+  "swap_limit_after_proving": "max",
+  "cgroup_peak_including_cache_bytes": 10737418240,
+  "cgroup_memory_events_after_proving": {
+    "low": 0,
+    "high": 0,
+    "max": 8681,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "cgroup_block_io_through_proof": {
+    "rbytes": 23367680,
+    "wbytes": 21243105280
+  },
+  "requested_classical_bits": 128,
+  "ordered_sectors": 2349,
+  "sector_bytes": 34359738368,
+  "constraints": 125279217,
+  "public_session": "ba90ab3e152f8ea4dbed52cff54619fd5baaff453bfa114caab747a33d45c960",
+  "packet_bytes": 318080,
+  "packet_sha256": "50972fea97641c9071cf4fad39c33acd6b3913aca6f0eebdee32d59b518d0758",
+  "matrix_sha256": "77f9e4145ce53149eee97f9941e2b46021202e256a017e4537196bd15d364b43",
+  "template_sha256": "2c28af4245480fdb1b3c5056a823062b94cd54417488e89693cbed587be2fd91",
+  "public_sha256": "10d6014e3127461db04778738e1e8d6e0f8ca0805d8a1e8a801bb5f9985c4c5d",
+  "witness_sha256": "e0e1d96bfc7f13a20bc9838fbafe7311fc34654e321e8764cd43fa520d151f99",
+  "witness_bytes": 4061702888,
+  "wall_to_proof_s": 663.5926739741117,
+  "witness_stage_wall_s": 50.97860883222893,
+  "proof_stage_wall_s": 612.4110150840133,
+  "time_outside_timed_stages_s": 0.20305005786940455,
+  "witness_subprocess": {
+    "timestamp_utc": "2026-12-07T03:38:20Z",
+    "wall_s": 50.97417258005589,
+    "user_s": 347.32006,
+    "system_s": 6.025309,
+    "mean_cpu_cores": 6.931850996601553,
+    "max_rss_bytes": 269291520,
+    "cgroup_block_io_delta": {
+      "rbytes": 1105920,
+      "wbytes": 4063023104
+    }
+  },
+  "prover_subprocess": {
+    "wall_s": 612.4110150840133,
+    "user_s": 3188.883218,
+    "system_s": 125.848375,
+    "peak_rss_bytes": 6583242752,
+    "average_process_cores": 5.4125930320591475,
+    "cgroup_block_io_delta": {
+      "rbytes": 21815296,
+      "wbytes": 17180082176
+    }
+  },
+  "witness_page_sample_immediately_before_proving": {
+    "bytes": 4061702888,
+    "pages": 991627,
+    "resident_pages": 991627,
+    "page_size": 4096
+  },
+  "linux_verifier": {
+    "accepted": true,
+    "proof_sha256": "50972fea97641c9071cf4fad39c33acd6b3913aca6f0eebdee32d59b518d0758",
+    "session_sha256": "ba90ab3e152f8ea4dbed52cff54619fd5baaff453bfa114caab747a33d45c960",
+    "wire_bytes": 318080,
+    "verify_ns": 4381546188,
+    "operation": "verify-template-factored-first"
+  },
+  "independent_arm64_checks": [
+    {
+      "case": "original",
+      "accepted": true,
+      "exit": 0,
+      "mode": "pinned",
+      "wall_s": 4.748,
+      "session_sha256": "ba90ab3e152f8ea4dbed52cff54619fd5baaff453bfa114caab747a33d45c960"
+    },
+    {
+      "case": "expanded-matrix",
+      "accepted": true,
+      "exit": 0,
+      "mode": "expanded",
+      "wall_s": 33.261,
+      "session_sha256": "ba90ab3e152f8ea4dbed52cff54619fd5baaff453bfa114caab747a33d45c960"
+    },
+    {
+      "case": "changed-final-challenge",
+      "accepted": false,
+      "exit": 2,
+      "mode": "pinned",
+      "wall_s": 0.049,
+      "session_sha256": "5a481636e9edc905d284be0876fe28e87fac3dc44bedf8fb86ee8ff7306f611f"
+    },
+    {
+      "case": "changed-proof-body",
+      "accepted": false,
+      "exit": 2,
+      "mode": "pinned",
+      "wall_s": 0.048,
+      "session_sha256": "ba90ab3e152f8ea4dbed52cff54619fd5baaff453bfa114caab747a33d45c960"
+    }
+  ],
+  "separate_proof_only_observation": {
+    "scope": "Independent fresh proof using a previously exported witness and the same public statement, prover profile, CPU quota and memory limit.",
+    "proof_wall_s": 601.592,
+    "packet_bytes": 317760,
+    "packet_sha256": "c576ac4da27ac705c7791456e457004cd7e4f690c1411f035c161e80d7bc8e63",
+    "peak_rss_bytes": 6222929920,
+    "physical_read_bytes": 571977728,
+    "physical_write_bytes": 17180004352,
+    "verification_wall_s": {
+      "template-factored": 62.557,
+      "template-factored-first": 5.015
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Transparent WindowPoSt for Filecoin
 
-Can Filecoin verify its existing storage commitments with a transparent proof? This repository contains a **318,176-byte proof for 2,349 distinct synthetic sectors** at the registered 32 GiB WindowPoSt v1.2 geometry. A standalone Rust verifier checks all **125,279,217 constraints** using the public inputs and a single 18,221,480-byte sector matrix template. The recorded full proof took 97.15 minutes under a 0.75-core CPU quota and a 2 GiB memory cap. [Proof](fixtures/proof.sumwhir) · [Measured stages](records/full-partition.json)
+A transparent proof verifies all **125,279,217 constraints** of the registered 32 GiB WindowPoSt v1.2 circuit for **2,349 distinct synthetic sectors**. One eight-vCPU, 10 GiB job took **663.593 s** from the start of fresh witness export to completion of a **318,080-byte proof**. The public verifier needs only the packet, the public inputs and an 18,221,480-byte sector matrix template. [Saved proof](fixtures/fresh-export.sumwhir) · [Measured stages and controls](records/fresh-export.json)
 
 Filecoin's Groth16 proof uses a circuit-specific setup and pairing assumptions. A transparent hash-based proof offers a way to study circuit upgrades and exposure to quantum attacks on elliptic-curve assumptions. Keeping the stock Poseidon paths and sealed-replica commitments lets that change be evaluated without rewriting providers' replicas. This experiment replaces the WindowPoSt proof layer. The sealing relation, chain state transitions and their security assumptions remain separate research questions. [Filecoin circuit](https://github.com/filecoin-project/rust-fil-proofs/blob/4412ffd917d59c017c08aecf42801ee45588539d/storage-proofs-post/src/fallback/circuit.rs)
 
@@ -10,12 +10,12 @@ Use a 64-bit machine, Rust/Cargo 1.98.1 and Python 3.12 or later. Run from the r
 
 ```sh
 cargo +1.98.1 build --release --locked -j1
-python3 -IB replay.py target/release/windowpost-verifier
+python3 -IB replay.py target/release/windowpost-verifier --proof fixtures/fresh-export.sumwhir
 ```
 
 The driver reconstructs all 23,490 ordered challenges from the fixture roster and randomness, checks that the commitments are distinct, then launches three independent verifier processes. The original proof must pass. Changing a canonical challenge in the last sector and flipping a proof-body byte with the envelope intact must each produce exit status 2. Add `--expanded` to repeat the positive check while hashing all 42,802,209,560 bytes of the remapped matrix in memory-bounded blocks. To check a separately obtained proof for this statement, pass `--proof PATH`. To check the distribution's file hashes, run `shasum -a 256 -c SHA256SUMS`. [Replay driver](replay.py) · [Verifier](src/main.rs)
 
-A fresh clone on macOS ARM64 built the verifier with an empty Cargo home and target directory. The saved packet passed in 5.278 s with the pinned template and 32.272 s with expanded-matrix hashing. Both mutations were rejected. The same clone also verified both 2 KiB conversions using cached public build dependencies. [Commands, environment and verdicts](records/release-replay.json)
+A fresh clone of the initial release on macOS ARM64 built the verifier with an empty Cargo home and target directory. The historical 318,176-byte packet passed in 5.278 s with the pinned template and 32.272 s with expanded-matrix hashing. Both mutations were rejected. The same clone also verified both 2 KiB conversions using cached public build dependencies. [Commands, environment and verdicts](records/release-replay.json)
 
 ## Statement and verification
 
@@ -26,6 +26,22 @@ Local variable numbers repeat across sectors. Remapping them gives exactly the r
 The WHIR configuration uses BLS12-381 Fr, the Johnson decoding regime, rate 1/16, folds 3 and 3, BLAKE3 Merkle hashing, the Spongefish transcript, zero-knowledge mode and zero proof of work. The upstream parameter generator targets **128-bit classical security**. A quantum knowledge-soundness and hiding analysis for the entire composition remains open. The artifact has received no independent security audit. [Pinned WHIR source](https://github.com/worldfnd/whir/tree/72fc4abfcdb07e2814eef867b249959f8f994f13)
 
 ## Full-partition measurements
+
+### Fresh witness and proof in one timed job
+
+The same monotonic timer covered both the export of all 4,061,702,888 witness bytes and the complete proof. The regenerated witness, public inputs and sector template matched the historical digests. The process ran on Linux x86-64 on AMD EPYC Genoa with eight vCPUs and a 10 GiB memory limit. The witness page-cache sample taken immediately before proving found 991,627 of 991,627 pages resident. [Timing, digests and page sample](records/fresh-export.json)
+
+| Stage | Wall time | Process peak RSS |
+|---|---:|---:|
+| Synthetic witness export and validation | 50.979 s | 269,291,520 B |
+| Proof generation | 612.411 s | 6,583,242,752 B |
+| **Elapsed from start to completed proof** | **663.593 s** | — |
+
+The cgroup's peak usage including page cache reached 10,737,418,240 B, with 0 OOM kills. Its swap limit read `0` before proving and `max` after proving. The measurements do not establish peak swap use.
+
+The overall elapsed time includes 0.203 s outside the two stage timers. The Linux public verifier ran after the timer. On macOS ARM64 a separate public verifier accepted the same packet in pinned-template and expanded-matrix modes. A changed final-sector public challenge and a changed packet byte were both rejected. These timings cover synthetic data already available to the job. Fetching live replicas, delivering the proof and chain inclusion are outside the measurement. A separate proof-only run of the same profile started with an existing witness and took 601.592 s for a different 317,760-byte packet. [Public verification results](records/fresh-export.json)
+
+### Low-memory full proof and separate witness exports
 
 | Stage | CPU quota / workers | Wall time | Process peak RSS | Output |
 |---|---|---:|---:|---|
@@ -39,7 +55,7 @@ The 6 December 2026 run used Linux x86-64 on AMD EPYC Genoa, 2 GiB cgroup memory
 
 ### Eight-vCPU reference run
 
-With eight Rayon workers, a Genoa-native release build, and a 10 GiB memory limit, a second freshly blinded proof took **45 min 20 s**. It used the same statement and classical target. The process averaged 1.79 CPU cores, and its peak RSS was 1.45 GB. Physical reads totaled 86.5 MB. All 991,627 witness pages were resident when sampled 12 seconds after job start. The prover still requested 593.4 GB of auxiliary data, the same logical volume as the 0.75-core run. The available memory and warm page cache absorbed most repeated reads. These two runs changed CPU quota, instruction selection, parallel compilation and memory together. The timings give their combined effect. Both exclude witness export, proof delivery and inclusion.
+With eight Rayon workers, a Genoa-native release build, and a 10 GiB memory limit, a second freshly blinded proof took **45 min 20 s**. It used the same statement and classical target. The process averaged 1.79 CPU cores, and its peak RSS was 1.45 GB. Physical reads totaled 86.5 MB. All 991,627 witness pages were resident when sampled 12 seconds after job start. The prover still requested 593.4 GB of auxiliary data, the same logical volume as the 0.75-core run. The available memory and warm page cache absorbed most repeated reads. These two runs changed CPU quota, instruction selection, build features and memory together. The timings give their combined effect. Both exclude witness export, proof delivery and inclusion.
 
 The 318,656-byte proof passed both Linux verifier modes and four rejection controls. A separate arm64 build accepted it and rejected changes to its final-sector input and proof. To replay it, run the command below after building the verifier. [Stage and resource counters](records/eight-vcpu.json) · [Proof](fixtures/eight-vcpu.sumwhir)
 
@@ -51,7 +67,7 @@ python3 -IB replay.py target/release/windowpost-verifier --proof fixtures/eight-
 
 A fresh proof from an existing witness took **933.177 s (15 min 33 s)** and occupied **318,592 B**. With the same eight-vCPU quota and 10 GiB limit, the optimized prover used 7.46 GB peak RSS, compared with 1.45 GB for the 45 min 20 s reference. Its logical auxiliary reads fell from 593.4 GB to 203.5 GB. The cgroup recorded 2.40 GB of physical reads and 17.18 GB of writes. Both proving times exclude witness export, verification, delivery and inclusion.
 
-Both Linux verifier modes accepted the packet, and four Linux mutation checks rejected it. A separate public Rust build on macOS ARM64 accepted the same bytes in both modes and rejected a changed final-sector challenge and a changed proof byte. All three archived proofs bind the same 2,349-sector statement and matrix. [Measurement and public checks](records/eight-vcpu-optimized.json) · [Proof](fixtures/eight-vcpu-optimized.sumwhir)
+Both Linux verifier modes accepted the packet, and four Linux mutation checks rejected it. A separate public Rust build on macOS ARM64 accepted the same bytes in both modes and rejected a changed final-sector challenge and a changed proof byte. The archived proofs bind the same 2,349-sector statement and matrix. [Measurement and public checks](records/eight-vcpu-optimized.json) · [Proof](fixtures/eight-vcpu-optimized.sumwhir)
 
 ```sh
 python3 -IB replay.py target/release/windowpost-verifier --proof fixtures/eight-vcpu-optimized.sumwhir --expanded
