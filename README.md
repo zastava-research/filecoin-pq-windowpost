@@ -37,6 +37,16 @@ The WHIR configuration uses BLS12-381 Fr, the Johnson decoding regime, rate 1/16
 
 The 6 December 2026 run used Linux x86-64 on AMD EPYC Genoa, 2 GiB cgroup memory and zero swap. The prover read 475,980,357,632 bytes and wrote 17,312,710,656 bytes at the cgroup block-I/O layer. Witness and scratch together occupied about 21.2 GB. The 7 December witness run had a 10 GiB limit and used a mean of 6.03 cores. It synchronized and hashed the witness while omitting the historical exporter's expanded-matrix output work. The two exporter timings therefore combine differences in available CPU and work performed. Periodic synthetic data supplies valid paths at the registered height. Storage-provider sealing, live sector I/O, network admission and on-chain dispute costs require separate measurements. [Stage records and artifact digests](records/full-partition.json)
 
+### Eight-vCPU reference run
+
+With eight Rayon workers, a Genoa-native release build, a 10 GiB memory limit and all witness pages already resident, a second freshly blinded proof took **45 min 20 s**. It used the same statement and classical target. The process averaged 1.79 CPU cores, and its peak RSS was 1.45 GB. Physical reads totaled 86.5 MB. The prover still requested 593.4 GB of auxiliary data, the same logical volume as the 0.75-core run. The available memory and warm page cache absorbed most repeated reads. These two runs changed CPU quota, instruction selection, parallel compilation and memory together. The timings give their combined effect. Both exclude witness export, proof delivery and inclusion.
+
+The 318,656-byte proof passed both Linux verifier modes and four rejection controls. A separate arm64 build accepted it and rejected changes to its final-sector input and proof. To replay it, run the command below after building the verifier. [Stage and resource counters](records/eight-vcpu.json) · [Proof](fixtures/eight-vcpu.sumwhir)
+
+```sh
+python3 -IB replay.py target/release/windowpost-verifier --proof fixtures/eight-vcpu.sumwhir --expanded
+```
+
 ## Scaling with occupied sectors
 
 Each row reports a freshly blinded proof. Verification times are separate processes. The M1 series used one worker. Its 256-sector run held the witness in memory. The two Linux runs used the bounded-memory prover at 0.75 core and 2 GiB. Bytes and times are observations for the indicated packet and implementation.
