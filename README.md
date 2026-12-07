@@ -1,8 +1,8 @@
-# Transparent WindowPoSt for Filecoin
+# Post-Quantum WindowPoSt for Filecoin
 
-Can Filecoin replace its pairing-based Groth16 storage proofs while keeping the replicas that providers have already sealed? This research keeps the existing Poseidon commitments and the registered WindowPoSt circuit. Only the argument for the circuit changes, so a provider could keep the same committed data through a proof-system transition. [Registered Filecoin circuit](https://github.com/filecoin-project/rust-fil-proofs/blob/4412ffd917d59c017c08aecf42801ee45588539d/storage-proofs-post/src/fallback/circuit.rs)
+Can Filecoin transition to post-quantum storage proofs without resealing existing replicas? We are developing a hash-based alternative to Filecoin’s pairing-based Groth16 WindowPoSt proofs. It combines Sumcheck and WHIR over the BLS12-381 scalar field while preserving the existing Poseidon commitments and registered circuit. [Registered Filecoin circuit](https://github.com/filecoin-project/rust-fil-proofs/blob/4412ffd917d59c017c08aecf42801ee45588539d/storage-proofs-post/src/fallback/circuit.rs)
 
-Using Sumcheck and WHIR over the BLS12-381 scalar field, we generated and independently verified a transparent argument that a witness satisfies the registered 32 GiB WindowPoSt v1.2 relation at full partition occupancy. All 2,349 sectors contribute their own synthetic replica commitment and ten challenges. [Public inputs](fixtures/public.fr) · [Archived proof](fixtures/fresh-export.sumwhir)
+We generated and independently verified a proof for a full partition of the registered 32 GiB WindowPoSt v1.2 relation. Its 125,279,217 R1CS constraints cover 2,349 distinct synthetic sectors, each with its own replica commitment and ten challenges. [Public inputs](fixtures/public.fr) · [Archived proof](fixtures/fresh-export.sumwhir)
 
 ## Key results
 
@@ -40,7 +40,13 @@ Each sector contributes one replica commitment and ten leaf indices, serialized 
 
 Local variable numbers repeat across sectors. Remapping them gives exactly the registered partition matrix. A masked Boolean sumcheck reduces the constraints to a terminal linear form, whose public coefficients factor across the sector and local-row coordinates. The verifier computes that form from the pinned template, verifies the WHIR opening and final claim and checks the end of the transcript. The historical prover used the same repetition, streaming commitments, striped transforms and bounded-memory opening to fit the run within its memory cap. This distribution supports independent proof verification. [Template mapping](src/template.rs) · [Sumcheck identities](src/sumcheck.rs) · [Public linear form](src/form.rs)
 
-The WHIR configuration uses BLS12-381 Fr, the Johnson decoding regime, rate 1/16, folds 3 and 3, BLAKE3 Merkle hashing, the Spongefish transcript, zero-knowledge mode and zero proof of work. The upstream parameter generator targets **128-bit classical security**. A quantum knowledge-soundness and hiding analysis for the entire composition remains open. The artifact has received no independent security audit. [Pinned WHIR source](https://github.com/worldfnd/whir/tree/72fc4abfcdb07e2814eef867b249959f8f994f13)
+## Security considerations
+
+*Transparent* describes how the proof system is set up. All parameters can be public, and setup requires no secret trapdoor. *Zero knowledge* concerns what a verifier learns about the witness. *Post-quantum security* concerns the guarantees that hold against a quantum adversary.
+
+WHIR checks proximity to Reed–Solomon codes. Our proof layer uses Merkle commitments and Fiat–Shamir challenges. It uses BLS12-381 scalar-field arithmetic without relying on elliptic-curve pairings or a discrete-logarithm assumption. These properties motivate its use as a candidate for Filecoin’s post-quantum transition. [WHIR paper](https://eprint.iacr.org/2024/1586) · [Pinned implementation](https://github.com/worldfnd/whir/tree/72fc4abfcdb07e2814eef867b249959f8f994f13)
+
+For the archived proofs we use Johnson decoding, rate 1/16, folds 3 and 3, BLAKE3 Merkle hashing, the Spongefish transcript, WHIR’s zero-knowledge mode and zero proof of work. The upstream parameter generator targets **128-bit classical security**. Establishing quantum knowledge soundness and zero knowledge for the complete Filecoin Sumcheck–WHIR argument requires analysis of its composition, transcript and concrete parameters. An independent implementation audit also remains outstanding.
 
 ## Operational considerations
 
