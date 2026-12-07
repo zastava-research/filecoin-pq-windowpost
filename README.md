@@ -39,12 +39,22 @@ The 6 December 2026 run used Linux x86-64 on AMD EPYC Genoa, 2 GiB cgroup memory
 
 ### Eight-vCPU reference run
 
-With eight Rayon workers, a Genoa-native release build, a 10 GiB memory limit and all witness pages already resident, a second freshly blinded proof took **45 min 20 s**. It used the same statement and classical target. The process averaged 1.79 CPU cores, and its peak RSS was 1.45 GB. Physical reads totaled 86.5 MB. The prover still requested 593.4 GB of auxiliary data, the same logical volume as the 0.75-core run. The available memory and warm page cache absorbed most repeated reads. These two runs changed CPU quota, instruction selection, parallel compilation and memory together. The timings give their combined effect. Both exclude witness export, proof delivery and inclusion.
+With eight Rayon workers, a Genoa-native release build, and a 10 GiB memory limit, a second freshly blinded proof took **45 min 20 s**. It used the same statement and classical target. The process averaged 1.79 CPU cores, and its peak RSS was 1.45 GB. Physical reads totaled 86.5 MB. All 991,627 witness pages were resident when sampled 12 seconds after job start. The prover still requested 593.4 GB of auxiliary data, the same logical volume as the 0.75-core run. The available memory and warm page cache absorbed most repeated reads. These two runs changed CPU quota, instruction selection, parallel compilation and memory together. The timings give their combined effect. Both exclude witness export, proof delivery and inclusion.
 
 The 318,656-byte proof passed both Linux verifier modes and four rejection controls. A separate arm64 build accepted it and rejected changes to its final-sector input and proof. To replay it, run the command below after building the verifier. [Stage and resource counters](records/eight-vcpu.json) · [Proof](fixtures/eight-vcpu.sumwhir)
 
 ```sh
 python3 -IB replay.py target/release/windowpost-verifier --proof fixtures/eight-vcpu.sumwhir --expanded
+```
+
+### Eight-vCPU optimized prover
+
+A fresh proof from an existing witness took **933.177 s (15 min 33 s)** and occupied **318,592 B**. With the same eight-vCPU quota and 10 GiB limit, the optimized prover used 7.46 GB peak RSS, compared with 1.45 GB for the 45 min 20 s reference. Its logical auxiliary reads fell from 593.4 GB to 203.5 GB. The cgroup recorded 2.40 GB of physical reads and 17.18 GB of writes. Both proving times exclude witness export, verification, delivery and inclusion.
+
+Both Linux verifier modes accepted the packet, and four Linux mutation checks rejected it. A separate public Rust build on macOS ARM64 accepted the same bytes in both modes and rejected a changed final-sector challenge and a changed proof byte. All three archived proofs bind the same 2,349-sector statement and matrix. [Measurement and public checks](records/eight-vcpu-optimized.json) · [Proof](fixtures/eight-vcpu-optimized.sumwhir)
+
+```sh
+python3 -IB replay.py target/release/windowpost-verifier --proof fixtures/eight-vcpu-optimized.sumwhir --expanded
 ```
 
 ## Scaling with occupied sectors

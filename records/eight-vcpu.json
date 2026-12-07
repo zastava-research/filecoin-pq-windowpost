@@ -6,7 +6,6 @@
   "memory_limit_bytes": 10737418240,
   "swap_bytes": 0,
   "compiler": "rustc 1.98.1, release, target-cpu=native, parallel feature",
-  "cache_before": "Every page of the witness was resident immediately before the prover workload.",
   "ordered_sectors": 2349,
   "sector_bytes": 34359738368,
   "constraints": 125279217,
@@ -116,5 +115,12 @@
       "wall_s": 0.049,
       "session_sha256": "ba90ab3e152f8ea4dbed52cff54619fd5baaff453bfa114caab747a33d45c960"
     }
-  ]
+  ],
+  "witness_cache_sample": {
+    "job_start_utc": "2026-12-07T01:50:07Z",
+    "sample_utc": "2026-12-07T01:50:19Z",
+    "pages": 991627,
+    "resident_pages": 991627,
+    "page_size_bytes": 4096
+  }
 }
