@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-06",
+  "platform": "Apple M1 macOS",
+  "workers": 1,
+  "replica_sha256": "b374409c988fe19299ca2ded3437669d4bfff313ed8e7800c9720c392e8c9d32",
+  "records": [
+    {
+      "profile": "sector",
+      "proof_sha256": "e148bc8e8a65e5d59c6b86b51b00fc4de1d69d5446cdeeb8a26b298fc925c567",
+      "proof_bytes": 640704,
+      "setup_s": 0.876900291,
+      "verify_s": 2.359136166,
+      "prove_s": 16.259749334
+    },
+    {
+      "profile": "sector-keccak4",
+      "proof_sha256": "682f0b7c00f685b9679bed0d755946c8e8a2875c61fab891a77660c0d4ad8f44",
+      "proof_bytes": 640704,
+      "setup_s": 0.895644667,
+      "verify_s": 2.211726375,
+      "prove_s": 16.252747708
+    }
+  ]
+}

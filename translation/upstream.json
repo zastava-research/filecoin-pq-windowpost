@@ -1,0 +1,22 @@
+{
+  "binius64": {
+    "base": "487127b4af96f5d0c0bf2c960fcd0c706ef13b11",
+    "current_head": "7ad1b80797cbac622bf067ce9fc252b140598a6b",
+    "measured_earlier_head": "6fee9c7638d250ba4573f245d7470e206e91fab8",
+    "merged": false,
+    "number": 2542,
+    "source": "https://github.com/binius-zk/binius64/pull/2542",
+    "state": "open",
+    "updated_at": "2026-12-06T09:21:30Z"
+  },
+  "filecoin": {
+    "committed_utc": "2026-12-03T14:17:36Z",
+    "filecoin_hashers": "14.1.0",
+    "filecoin_proofs": "19.1.0",
+    "master_sha": "4412ffd917d59c017c08aecf42801ee45588539d",
+    "neptune": "11.0.0",
+    "neptune_crate_checksum": "7eaa7f90368545907dce7d5652a78f96a77d1e97019b230edbf54ce2440d5698",
+    "source": "https://github.com/filecoin-project/rust-fil-proofs/commit/4412ffd917d59c017c08aecf42801ee45588539d"
+  },
+  "observed_utc_date": "2026-12-06"
+}

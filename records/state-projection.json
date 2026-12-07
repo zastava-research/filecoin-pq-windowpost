@@ -1,0 +1,72 @@
+{
+  "lotus_commit": "90f30c651ff0bbc423afbede382a2643988eb3b6",
+  "forest_commit": "51fe879d95c713e4ea3536edc68d2be4de978d07",
+  "fvm_crate": "4.9.0",
+  "same_official_state_projections": true,
+  "both_missing_block_controls_rejected": true,
+  "no_witness_available_to_checker": true,
+  "native_matrix_sha256": "ed89ebab7bc39e813d332feda652f603a0d3e02af9001e4f96fcc4ae245adb29",
+  "fresh_official_processes_per_client": 4,
+  "complete_shadow_verification": [
+    {
+      "fixture": "original",
+      "car_root": "bafy2bzacedj4x4vdanhl3teex4tzbtl6o4v34tagg5bufiswrfv3tl4dkzsra",
+      "replays": [
+        {
+          "client": "lotus",
+          "public_sha256": "7113620269fef8e85612796eccf582ad369646276ea017e7c4a939a3fedc3205",
+          "public_bytes": 826848,
+          "challenge_epoch": 2799856,
+          "profile": "v1.2",
+          "accepted": true,
+          "verify_ns": 243190208,
+          "verify_process_rss_bytes": 37568512,
+          "packet_sha256": "f0d1bf2c8a360fb91738102a6fce780591e241dbeaf192b4099ddd26fe57539f",
+          "packet_bytes": 208968
+        },
+        {
+          "client": "forest",
+          "public_sha256": "7113620269fef8e85612796eccf582ad369646276ea017e7c4a939a3fedc3205",
+          "public_bytes": 826848,
+          "challenge_epoch": 2799856,
+          "profile": "v1.2",
+          "accepted": true,
+          "verify_ns": 222109542,
+          "verify_process_rss_bytes": 37617664,
+          "packet_sha256": "f0d1bf2c8a360fb91738102a6fce780591e241dbeaf192b4099ddd26fe57539f",
+          "packet_bytes": 208968
+        }
+      ]
+    },
+    {
+      "fixture": "swapped",
+      "car_root": "bafy2bzaceallbhxobl7nxh45vayzubmpzvit7claxkszgqckwzq3zwbbso3o2",
+      "replays": [
+        {
+          "client": "lotus",
+          "public_sha256": "addb65abd1b9f73408535750bce7908e5f09fc7bd48ac758fd71792cd38fc3ea",
+          "public_bytes": 826848,
+          "challenge_epoch": 2799856,
+          "profile": "v1.2",
+          "accepted": false,
+          "verify_ns": 202122958,
+          "verify_process_rss_bytes": 37273600,
+          "packet_sha256": "f0d1bf2c8a360fb91738102a6fce780591e241dbeaf192b4099ddd26fe57539f",
+          "packet_bytes": 208968
+        },
+        {
+          "client": "forest",
+          "public_sha256": "addb65abd1b9f73408535750bce7908e5f09fc7bd48ac758fd71792cd38fc3ea",
+          "public_bytes": 826848,
+          "challenge_epoch": 2799856,
+          "profile": "v1.2",
+          "accepted": false,
+          "verify_ns": 194529125,
+          "verify_process_rss_bytes": 37273600,
+          "packet_sha256": "f0d1bf2c8a360fb91738102a6fce780591e241dbeaf192b4099ddd26fe57539f",
+          "packet_bytes": 208968
+        }
+      ]
+    }
+  ]
+}

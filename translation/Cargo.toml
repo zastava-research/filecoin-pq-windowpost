@@ -1,0 +1,28 @@
+[package]
+name = "translation-verifier"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+binius-circuits = { path = "../vendor/binius64/crates/circuits" }
+binius-core = { path = "../vendor/binius64/crates/core" }
+binius-frontend = { path = "../vendor/binius64/crates/frontend" }
+binius-hash = { path = "../vendor/binius64/crates/hash" }
+binius-verifier = { path = "../vendor/binius64/crates/verifier" }
+binius-transcript = { path = "../vendor/binius64/crates/transcript" }
+binius-utils = { path = "../vendor/binius64/crates/utils" }
+hex = "0.4"
+num-bigint = "0.5.1"
+serde_json = "1"
+sha2 = "0.11"
+
+[profile.release]
+debug = false
+incremental = false
+
+[[bin]]
+name = "translation-verifier"
+path = "main.rs"

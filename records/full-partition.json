@@ -1,0 +1,80 @@
+{
+  "profile": "registered-v1.2-32GiB",
+  "sectors": 2349,
+  "platform": "Linux x86_64 AMD EPYC Genoa",
+  "cpu_quota": 0.75,
+  "workers": 1,
+  "memory_limit_bytes": 2147483648,
+  "swap_bytes": 0,
+  "stages": [
+    {
+      "utc": "2026-12-06T21:43:19Z",
+      "kind": "export",
+      "exit": 0,
+      "wall_s": 501.446,
+      "user_s": 370.336094,
+      "peak_rss_bytes": 160792576
+    },
+    {
+      "utc": "2026-12-06T23:21:08Z",
+      "kind": "prove",
+      "exit": 0,
+      "wall_s": 5828.886,
+      "user_s": 3821.186015,
+      "peak_rss_bytes": 1415811072,
+      "physical_read_bytes": 475980357632,
+      "physical_write_bytes": 17312710656
+    },
+    {
+      "utc": "2026-12-06T23:22:29Z",
+      "kind": "verify",
+      "exit": 0,
+      "wall_s": 80.091,
+      "user_s": 59.757103,
+      "peak_rss_bytes": 30715904,
+      "mode": "expanded"
+    },
+    {
+      "utc": "2026-12-06T23:22:35Z",
+      "kind": "verify",
+      "exit": 0,
+      "wall_s": 6.017,
+      "user_s": 4.499562,
+      "peak_rss_bytes": 30580736,
+      "mode": "pinned one-sector template"
+    }
+  ],
+  "export": {
+    "aux_per_sector": 54024,
+    "every_sector_reproduced_the_template": true,
+    "matrix_bytes": 42802209560,
+    "matrix_sha256": "77f9e4145ce53149eee97f9941e2b46021202e256a017e4537196bd15d364b43",
+    "public_per_sector": 11,
+    "public_sha256": "10d6014e3127461db04778738e1e8d6e0f8ca0805d8a1e8a801bb5f9985c4c5d",
+    "rows_per_sector": 53333,
+    "sectors": 2349,
+    "template_terms": 488374,
+    "witness_bytes": 4061702888,
+    "witness_sha256": "e0e1d96bfc7f13a20bc9838fbafe7311fc34654e321e8764cd43fa520d151f99"
+  },
+  "one_sector_file_bytes": 18221480,
+  "proof_bytes": 318176,
+  "proof_sha256": "82f0d745d295f7855b92eb34da13c97ca78a4af68a7b2102f0a9ad2c5d968292",
+  "parallel_witness": {
+    "timestamp_utc": "2026-12-07T01:45:55Z",
+    "wall_s": 58.235718335956335,
+    "user_s": 344.886921,
+    "system_s": 6.56334,
+    "mean_cpu_cores": 6.034960519805332,
+    "max_rss_bytes": 272175104,
+    "reference_match": true,
+    "cpu_quota": 8,
+    "memory_limit_bytes": 10737418240,
+    "swap_bytes": 0,
+    "rayon_threads": 8,
+    "witness_bytes": 4061702888,
+    "witness_sha256": "e0e1d96bfc7f13a20bc9838fbafe7311fc34654e321e8764cd43fa520d151f99",
+    "public_sha256": "10d6014e3127461db04778738e1e8d6e0f8ca0805d8a1e8a801bb5f9985c4c5d",
+    "template_sha256": "2c28af4245480fdb1b3c5056a823062b94cd54417488e89693cbed587be2fd91"
+  }
+}

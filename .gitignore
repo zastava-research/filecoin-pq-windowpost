@@ -1,0 +1,5 @@
+/target/
+/translation/target/
+/vendor/
+/binius64.tar.gz
+__pycache__/
