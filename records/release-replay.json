@@ -1,0 +1,84 @@
+{
+  "tested_utc": "2026-12-07",
+  "source_commit": "6af0a29b88333b8b055fd62af8d4d35d006991d2",
+  "platform": "Apple M1, macOS 14.0, arm64",
+  "rust": "1.98.1",
+  "python": "3.14.6",
+  "checkout": "Fresh authenticated clone from the repository main branch. All 46 manifest entries passed SHA-256 verification. The Git audit checked all 47 regular files in its root commit.",
+  "windowpost": {
+    "build": "cargo +1.98.1 build --release --locked -j1",
+    "run": "python3 -IB replay.py \"$CARGO_TARGET_DIR/release/windowpost-verifier\" --expanded",
+    "environment": "Empty CARGO_HOME and CARGO_TARGET_DIR, pinned public WHIR Git dependency and public crates.io packages downloaded during build. One compiler job. Existing Rust toolchain.",
+    "cargo_build_elapsed": "1m 10s",
+    "binary_sha256": "bfeead03ad2710cf73973e1602dba7dd81749c43d6719ef7427c17aa1a77a26f",
+    "distinct_commitments": 2349,
+    "ordered_challenges": 23490,
+    "checks": [
+      {
+        "case": "original",
+        "accepted": true,
+        "exit": 0,
+        "mode": "pinned",
+        "wall_s": 5.278,
+        "session_sha256": "ba90ab3e152f8ea4dbed52cff54619fd5baaff453bfa114caab747a33d45c960"
+      },
+      {
+        "case": "expanded-matrix",
+        "accepted": true,
+        "exit": 0,
+        "mode": "expanded",
+        "wall_s": 32.272,
+        "session_sha256": "ba90ab3e152f8ea4dbed52cff54619fd5baaff453bfa114caab747a33d45c960"
+      },
+      {
+        "case": "changed-final-challenge",
+        "accepted": false,
+        "exit": 2,
+        "mode": "pinned",
+        "wall_s": 0.055,
+        "session_sha256": "5a481636e9edc905d284be0876fe28e87fac3dc44bedf8fb86ee8ff7306f611f"
+      },
+      {
+        "case": "changed-proof-body",
+        "accepted": false,
+        "exit": 2,
+        "mode": "pinned",
+        "wall_s": 0.051,
+        "session_sha256": "ba90ab3e152f8ea4dbed52cff54619fd5baaff453bfa114caab747a33d45c960"
+      }
+    ]
+  },
+  "translation": {
+    "source": "Same remote clone. Installed Binius64 from the previously downloaded public archive and independently checked its Git tree. Used existing Cargo registry and build caches offline and one compiler job.",
+    "build": "RUSTFLAGS=\"-C target-cpu=native\" cargo +1.98.1 build --release --locked --offline -j1 --manifest-path translation/Cargo.toml",
+    "run": "python3 -IB translation/replay.py \"$CARGO_TARGET_DIR/release/translation-verifier\"",
+    "cargo_build_elapsed": "39.54s",
+    "checks": [
+      {
+        "profile": "sector",
+        "old": "e8527bd589e157995fdc85828a785861157a747acf6230a047cd1a066574623e",
+        "new": "6f5590c721dc13c0748ae8e2514a3b697750f8478b47e53477281df52c2401ee"
+      },
+      {
+        "accepted": true,
+        "changed_public_outputs_rejected": 2,
+        "proof_bytes": 640704,
+        "sha256": "e148bc8e8a65e5d59c6b86b51b00fc4de1d69d5446cdeeb8a26b298fc925c567",
+        "vk_sha256": "2cf3d861acda1ff59047887b7c9bb0f30e010206c750e02f77457a1642b46c0e"
+      },
+      {
+        "profile": "sector-keccak4",
+        "old": "e8527bd589e157995fdc85828a785861157a747acf6230a047cd1a066574623e",
+        "new": "89e68bb545f171e34fc8e6e621d808b93ba6e1bfb4bb8540f37987e9fd571ab1"
+      },
+      {
+        "accepted": true,
+        "changed_public_outputs_rejected": 2,
+        "proof_bytes": 640704,
+        "sha256": "682f0b7c00f685b9679bed0d755946c8e8a2875c61fab891a77660c0d4ad8f44",
+        "vk_sha256": "b2b8827f6cc2dd4265259eb165c8a3e1a7fcc927c27ff719f51354379068f6dd"
+      }
+    ]
+  },
+  "scope": "Verification only. Each elapsed time is one local observation. The source and data were identical to the published revision."
+}
